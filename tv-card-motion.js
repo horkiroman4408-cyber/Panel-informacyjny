@@ -17,12 +17,26 @@
     /* A single entrance owns each tile. Existing independently triggered
        animations must not compete with the shared TV reveal. */
     body.unified-tv #cards>.card,
-    body.unified-tv #workerCards>.employee-card,
     body.unified-tv .isa-tv-frame {
       animation:none;
     }
+    /* Worker pages replace their DOM even when the playlist status is unchanged.
+       Animate each new card directly; this also survives fit-driven replacement. */
+    body.tv.monthly-tv #workerCards>.employee-card {
+      animation:incTVCardRise .68s cubic-bezier(.20,.75,.22,1) both!important;
+      animation-delay:0ms!important;
+    }
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(2){animation-delay:55ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(3){animation-delay:110ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(4){animation-delay:165ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(5){animation-delay:220ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(6){animation-delay:275ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(7){animation-delay:330ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(8){animation-delay:385ms!important}
+    body.tv.monthly-tv #workerCards>.employee-card:nth-child(n+9){animation-delay:440ms!important}
     @media(prefers-reduced-motion:reduce) {
-      body.unified-tv .inc-tv-card-rise {animation:none!important}
+      body.unified-tv .inc-tv-card-rise,
+      body.tv.monthly-tv #workerCards>.employee-card {animation:none!important}
     }`;
   document.head.append(style);
 
@@ -53,8 +67,8 @@
     }
     const workers=document.getElementById('workerArea');
     if(workers && !workers.hidden){
-      const cards=[...workers.querySelectorAll('#workerCards>.employee-card')];
-      return cards.length?cards:[workers];
+      // Worker cards already animate on insertion; do not restart them here.
+      return [];
     }
     const norms=document.getElementById('norms');
     if(norms && !norms.hidden){
